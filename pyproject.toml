@@ -1,0 +1,29 @@
+[project]
+name = "david-insurance-agent"
+version = "0.1.0"
+description = "Colsubsidio reactive insurance sales agent — David"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "asyncpg>=0.29.0",
+    "openai>=1.55.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=6.0",
+    "ruff>=0.8.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"services/**/*.py" = ["BLE001", "S110", "S112", "TRY002"]
+"scripts/**/*.py" = ["S110"]

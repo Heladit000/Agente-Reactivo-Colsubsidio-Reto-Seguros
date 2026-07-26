@@ -1,0 +1,104 @@
+{
+  "rules": [
+    {
+      "id": "tri_young_car",
+      "rank": 1,
+      "conditions": {"age_lte": 25, "age_gte": 18, "has_car": true, "has_children": false},
+      "recommendations": [
+        {"insurance_id": "DESEMP-01", "score": 0.92, "reasoning": ["edad 18-25", "inicio vida laboral", "alto riesgo desempleo juvenil"], "hook": "Protege tus cuotas del credito desde $15.000 COP/mes"},
+        {"insurance_id": "CARRO-01", "score": 0.78, "reasoning": ["ya tiene vehiculo", "proteccion patrimonial basica"], "hook": "Protege tu carro por $85.000 COP/mes"},
+        {"insurance_id": "VIDA-01", "score": 0.55, "reasoning": ["joven", "construyendo patrimonio", "costo bajo de entrada"], "hook": "Asegura tu futuro desde $12.000 COP/mes"}
+      ]
+    },
+    {
+      "id": "tri_young_no_assets",
+      "rank": 1,
+      "conditions": {"age_lte": 25, "age_gte": 18, "has_car": false, "has_pets": false, "has_children": false},
+      "recommendations": [
+        {"insurance_id": "DESEMP-01", "score": 0.95, "reasoning": ["perfil joven", "primer empleo", "sin colchon financiero"], "hook": "Proteccion economica desde $15.000 COP/mes"},
+        {"insurance_id": "VIDA-01", "score": 0.65, "reasoning": ["joven", "tarifa preferencial por edad", "sin beneficiarios aun"], "hook": "Empieza a proteger tu futuro por $12.000 COP/mes"},
+        {"insurance_id": "AP-CHUBB-01", "score": 0.35, "reasoning": ["movilidad diaria", "riesgo accidentes urbanos"], "hook": "Proteccion ante accidentes desde $15.000 COP/mes"}
+      ]
+    },
+    {
+      "id": "tri_pets_owner",
+      "rank": 2,
+      "conditions": {"has_pets": true},
+      "recommendations": [
+        {"insurance_id": "PET-SEG-01", "score": 0.90, "reasoning": ["dueno de mascota", "gastos veterinarios recurrentes"], "hook": "Cuida a tu mascota desde $22.000 COP/mes"},
+        {"insurance_id": "PET-ASIS-01", "score": 0.70, "reasoning": ["asistencia economica", "orientacion 24/7"], "hook": "Asistencia veterinaria desde $14.500 COP/mes"},
+        {"insurance_id": "HOGAR-01", "score": 0.40, "reasoning": ["mascotas en casa", "mayor riesgo accidentes hogar"], "hook": "Protege tu hogar por $28.000 COP/mes"}
+      ]
+    },
+    {
+      "id": "tri_car_owner_adult",
+      "rank": 3,
+      "conditions": {"has_car": true, "age_gte": 26},
+      "recommendations": [
+        {"insurance_id": "CARRO-01", "score": 0.85, "reasoning": ["dueno de carro", "madurez financiera", "mayor valor del vehiculo"], "hook": "Cobertura total desde $145.000 COP/mes"},
+        {"insurance_id": "MOTO-01", "score": 0.72, "reasoning": ["alternativa moto", "cobertura esencial"], "hook": "Protege tu moto por $45.000 COP/mes"},
+        {"insurance_id": "VIDA-01", "score": 0.50, "reasoning": ["complemento auto", "proteccion integral"], "hook": "Combo auto + vida con descuento especial"}
+      ]
+    },
+    {
+      "id": "tri_family",
+      "rank": 2,
+      "conditions": {"has_children": true},
+      "recommendations": [
+        {"insurance_id": "VIDA-01", "score": 0.93, "reasoning": ["tiene hijos", "respaldo financiero familiar", "proteccion herederos"], "hook": "Proteccion familiar desde $12.000 COP/mes"},
+        {"insurance_id": "SALUD-01", "score": 0.78, "reasoning": ["con dependientes", "salud familiar prioritaria"], "hook": "Salud preferencial desde $120.000 COP/mes"},
+        {"insurance_id": "HOGAR-01", "score": 0.60, "reasoning": ["familia en casa", "proteccion del patrimonio"], "hook": "Hogar protegido por $28.000 COP/mes"}
+      ]
+    },
+    {
+      "id": "tri_homeowner",
+      "rank": 2,
+      "conditions": {"is_homeowner": true},
+      "recommendations": [
+        {"insurance_id": "HOGAR-01", "score": 0.92, "reasoning": ["propietario", "proteccion de inversion", "cobertura estructura"], "hook": "Protege tu vivienda por $28.000 COP/mes"},
+        {"insurance_id": "VIDA-01", "score": 0.65, "reasoning": ["respaldo credito hipotecario", "proteccion familiar"], "hook": "Respaldo hipotecario por $12.000 COP/mes"},
+        {"insurance_id": "DESEMP-01", "score": 0.55, "reasoning": ["obligaciones financieras", "cuota hipotecaria"], "hook": "Protege tus pagos desde $15.000 COP/mes"}
+      ]
+    },
+    {
+      "id": "tri_family_car",
+      "rank": 4,
+      "conditions": {"has_car": true, "has_children": true, "age_gte": 26},
+      "recommendations": [
+        {"insurance_id": "CARRO-01", "score": 0.95, "reasoning": ["familia + vehiculo", "maxima proteccion", "vehiculo reemplazo"], "hook": "Full cobertura familiar desde $210.000 COP/mes"},
+        {"insurance_id": "VIDA-01", "score": 0.82, "reasoning": ["complemento perfecto", "paquete familiar", "descuento por combo"], "hook": "Combo Auto + Vida con descuento especial"},
+        {"insurance_id": "ASMULT-01", "score": 0.68, "reasoning": ["asistencias multiples", "hogar + movilidad + salud"], "hook": "Triple proteccion desde $20.000 COP/mes"}
+      ]
+    },
+    {
+      "id": "tri_mature_life",
+      "rank": 3,
+      "conditions": {"age_gte": 45},
+      "recommendations": [
+        {"insurance_id": "VIDA-01", "score": 0.90, "reasoning": ["edad 45+", "planificacion patrimonial", "proteccion herederos"], "hook": "Capital asegurado $30.000.000 desde $30.000 COP/mes"},
+        {"insurance_id": "EXEQ-01", "score": 0.60, "reasoning": ["planificacion familiar", "tranquilidad para los suyos"], "hook": "Asistencia exequial desde $26.000 COP/mes"},
+        {"insurance_id": "ONCO-CHUBB-01", "score": 0.50, "reasoning": ["prevencion salud", "respaldo diagnostico"], "hook": "Proteccion oncologica desde $18.000 COP/mes"}
+      ]
+    },
+    {
+      "id": "tri_pets_car",
+      "rank": 3,
+      "conditions": {"has_pets": true, "has_car": true},
+      "recommendations": [
+        {"insurance_id": "CARRO-01", "score": 0.88, "reasoning": ["vehiculo + mascota", "doble necesidad", "paquete combinable"], "hook": "Auto desde $85.000 + Mascota desde $22.000 COP/mes (combo)"},
+        {"insurance_id": "PET-SEG-01", "score": 0.80, "reasoning": ["complemento ideal al auto", "proteccion integral"], "hook": "Protege a todos los miembros de tu familia"},
+        {"insurance_id": "ASMULT-01", "score": 0.45, "reasoning": ["asistencia integral", "hogar + mascota + auto"], "hook": "Paquete completo de asistencias por $20.000 COP/mes"}
+      ]
+    },
+    {
+      "id": "tri_default",
+      "rank": 99,
+      "conditions": {},
+      "recommendations": [
+        {"insurance_id": "VIDA-01", "score": 0.50, "reasoning": ["entrada accesible", "cobertura base para todos"], "hook": "Proteccion esencial desde $12.000 COP/mes"},
+        {"insurance_id": "DESEMP-01", "score": 0.45, "reasoning": ["bajo costo", "cualquier perfil laboral"], "hook": "Seguridad economica desde $15.000 COP/mes"},
+        {"insurance_id": "AP-CHUBB-01", "score": 0.40, "reasoning": ["cobertura accidentes", "proteccion diaria"], "hook": "Accidentes personales desde $15.000 COP/mes"}
+      ]
+    }
+  ]
+}
