@@ -1,0 +1,3 @@
+[submodule "services/motor"]
+	path = services/motor
+	url = https://github.com/luistriana032006/seguros_colsubsidio.git
