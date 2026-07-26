@@ -1,9 +1,12 @@
-.PHONY: help install test test-cov lint clean db-setup db-check db-reset run-term run-http whatsapp-setup whatsapp-up email-up all-up
+.PHONY: help install test test-cov lint clean db-setup db-check db-reset run-term run-http whatsapp-setup whatsapp-up email-up motor-setup motor-up all-up
 
 PYTHON := .venv/bin/python
 PIP := .venv/bin/pip
 PYTEST := .venv/bin/pytest
 ROOT := $(shell pwd)
+
+MOTOR_DIR := services/motor
+MOTOR_PYTHON := $(MOTOR_DIR)/.venv/bin/python
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-18s\033[0m %s\n", $$1, $$2}'
@@ -73,11 +76,21 @@ email-up: ## Start Email service (default port 8002, override with PORT=)
 	@$(PIP) install -r services/email/requirements.txt -q 2>/dev/null || true
 	cd services/email && $(ROOT)/$(PYTHON) main.py
 
-all-up: ## Start agent + WhatsApp + Email (three terminals needed)
+all-up: ## Start agent + WhatsApp + Email + Motor (four terminals needed)
 	@echo "Start each in a separate terminal:"
 	@echo "  1. make run-http       # agent on :8000"
 	@echo "  2. make whatsapp-up    # WhatsApp on :8001"
 	@echo "  3. make email-up       # Email on :8002"
+	@echo "  4. make motor-up       # Motor on :8003"
+
+motor-setup: ## Install motor dependencies and create DB
+	@echo "Setting up motor..."
+	cd $(MOTOR_DIR) && python3 -m venv .venv 2>/dev/null || true
+	cd $(MOTOR_DIR) && .venv/bin/pip install -r requirements.txt -q
+	cd $(MOTOR_DIR) && .venv/bin/python scripts/crear_db.py
+
+motor-up: ## Start recommendation motor API (port 8003)
+	cd $(MOTOR_DIR) && MOTOR_PORT=8003 .venv/bin/python server.py
 
 deps: ## Show installed dependencies
 	$(PIP) list
