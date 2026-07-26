@@ -215,7 +215,7 @@ def create_public_router():
                 "INSERT INTO chat_messages (user_id, role, content, metadata, channel) "
                 "VALUES ($1, 'system', 'Pago completado para ' || $2, "
                 "'{\"event\": \"payment_completed\", \"insurance_id\": \"" + insurance_id + "\"}', 'system')",
-                user_id,
+                user_id, insurance_id,
             )
             await conn.execute(
                 "INSERT INTO conversation_pipeline (user_id, state, step, reason, metadata) "
